@@ -1,0 +1,73 @@
+[project]
+name = "kaggle-cats-vs-dogs-redux"
+version = "2026.0"
+description = "Dogs vs. Cats Redux, ten years later: zero-shot and linear probes on open vision foundation models."
+readme = "README.md"
+authors = [{ name = "Mauri de Souza Meneguzzo" }]
+requires-python = ">=3.13"
+# Lower bounds only; uv.lock records the exact versions the results in README.md were measured with.
+dependencies = [
+    "numpy>=2.2",
+    "torch>=2.12",
+    "torchvision>=0.27",
+    "open-clip-torch>=4.2",
+    # the tokenizer of SigLIP 2's text tower, which open_clip loads through transformers
+    "transformers>=5.0",
+    "pillow>=12.0",
+    "scikit-learn>=1.9",
+]
+
+[dependency-groups]
+test = ["pytest>=8.0"]
+dev = [
+    { include-group = "test" },
+    "ruff>=0.17.3",
+]
+# The build of torch for each kind of accelerator; exactly one is chosen: `uv sync --group rocm`. Without a group uv installs PyPI's default torch, the NVIDIA build.
+# The rocm group pins the versions the results were measured with; the other two were not measured.
+cpu = ["torch>=2.12", "torchvision>=0.27"]
+cu130 = ["torch>=2.12", "torchvision>=0.27"]
+rocm = ["torch==2.14.1", "torchvision==0.29.1", "triton-rocm==3.8.0; sys_platform == 'linux'"]
+
+[tool.uv]
+package = false
+conflicts = [[{ group = "cpu" }, { group = "cu130" }, { group = "rocm" }]]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", group = "cpu" },
+  { index = "pytorch-cu130", group = "cu130" },
+  { index = "pytorch-rocm", group = "rocm" },
+]
+torchvision = [
+  { index = "pytorch-cpu", group = "cpu" },
+  { index = "pytorch-cu130", group = "cu130" },
+  { index = "pytorch-rocm", group = "rocm" },
+]
+triton-rocm = [{ index = "pytorch-rocm", group = "rocm" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]  # the scripts at the top level are imported by name
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP"]

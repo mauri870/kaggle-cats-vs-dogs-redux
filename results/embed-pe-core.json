@@ -1,0 +1,57 @@
+{
+  "command": "embed.py pe-core",
+  "date": "2026-12-04T14:39:25-0300",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "threads": 32,
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "gpu_runtime": "ROCm 7.2.53211"
+  },
+  "versions": {
+    "python": "3.15.1",
+    "numpy": "2.5.5",
+    "torch": "2.14.1+rocm7.2",
+    "torchvision": "0.29.1+rocm7.2",
+    "open-clip-torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "5.26.0",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  },
+  "backbone": "pe-core",
+  "hub": "hf-hub:timm/PE-Core-bigG-14-448",
+  "device": "cuda",
+  "batch_size": 64,
+  "images": 37500,
+  "dimensions": 1280,
+  "seconds": 2830.1,
+  "images_per_second": 13.3,
+  "prompts_embedded_again": {
+    "command": "embed.py pe-core --text-only",
+    "date": "2026-12-04T14:47:13-0300",
+    "hardware": {
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "threads": 32,
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "gpu_runtime": "ROCm 7.2.53211"
+    },
+    "versions": {
+      "python": "3.15.1",
+      "numpy": "2.5.5",
+      "torch": "2.14.1+rocm7.2",
+      "torchvision": "0.29.1+rocm7.2",
+      "open-clip-torch": "4.2.2",
+      "timm": "1.0.31",
+      "transformers": "5.26.0",
+      "scikit-learn": "1.9.1",
+      "pillow": "13.0.0"
+    },
+    "prompts": [
+      "a photo of a cat.",
+      "a photo of a dog.",
+      "an image with no animal in it.",
+      "a placeholder graphic or text, not a photo of an animal.",
+      "a photo of a cat and a dog together."
+    ]
+  }
+}

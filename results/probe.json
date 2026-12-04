@@ -1,0 +1,188 @@
+{
+  "command": "probe.py siglip2-so400m pe-core siglip2-so400m+pe-core",
+  "date": "2026-12-04T19:20:07-0300",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "threads": 32
+  },
+  "versions": {
+    "python": "3.15.1",
+    "numpy": "2.5.5",
+    "torch": "2.14.1+rocm7.2",
+    "torchvision": "0.29.1+rocm7.2",
+    "open-clip-torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "5.26.0",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  },
+  "seed": 2026,
+  "folds": 5,
+  "images": {
+    "labelled": 25000,
+    "test": 12500
+  },
+  "cleaned": null,
+  "configurations": {
+    "siglip2-so400m": [
+      "hf-hub:timm/ViT-SO400M-16-SigLIP2-384"
+    ],
+    "pe-core": [
+      "hf-hub:timm/PE-Core-bigG-14-448"
+    ],
+    "siglip2-so400m+pe-core": [
+      "hf-hub:timm/ViT-SO400M-16-SigLIP2-384",
+      "hf-hub:timm/PE-Core-bigG-14-448"
+    ]
+  },
+  "zero_shot": {
+    "siglip2-so400m": {
+      "log_loss": 0.005400386506060151,
+      "accuracy": 0.9986,
+      "mistakes": 35
+    },
+    "pe-core": {
+      "log_loss": 0.004877387555998464,
+      "accuracy": 0.99868,
+      "mistakes": 33
+    }
+  },
+  "probe": {
+    "siglip2-so400m": {
+      "dimensions": 1152,
+      "folds": [
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6258607942490677
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6880805312302385
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6412747534592982
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6863812251547197
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6902279953682164
+        }
+      ],
+      "uncalibrated": {
+        "log_loss": 0.006791616726676155,
+        "accuracy": 0.99884,
+        "mistakes": 29
+      },
+      "calibrated": {
+        "log_loss": 0.00406900056991053,
+        "accuracy": 0.99884,
+        "mistakes": 29
+      }
+    },
+    "pe-core": {
+      "dimensions": 1280,
+      "folds": [
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6151253785336339
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6734081280580042
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.646697432630761
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6503842390884765
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.6618005350171096
+        }
+      ],
+      "uncalibrated": {
+        "log_loss": 0.0060877373753911,
+        "accuracy": 0.99884,
+        "mistakes": 29
+      },
+      "calibrated": {
+        "log_loss": 0.003570413677345797,
+        "accuracy": 0.99884,
+        "mistakes": 29
+      }
+    },
+    "siglip2-so400m+pe-core": {
+      "dimensions": 2432,
+      "folds": [
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.918467576877554
+        },
+        {
+          "C": 100.0,
+          "temperature": 1.0377527328517966
+        },
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.7244239339681023
+        },
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.950606250252816
+        },
+        {
+          "C": 100.0,
+          "temperature": 1.0201941749940127
+        }
+      ],
+      "uncalibrated": {
+        "log_loss": 0.0034502753257296594,
+        "accuracy": 0.999,
+        "mistakes": 25
+      },
+      "calibrated": {
+        "log_loss": 0.0035296624621649233,
+        "accuracy": 0.999,
+        "mistakes": 25
+      }
+    }
+  },
+  "best": "siglip2-so400m+pe-core",
+  "audit": {
+    "file": "results/audit.csv",
+    "mistakes": 25,
+    "tagged": 25,
+    "loss_shares": {
+      "correct": {
+        "images": 24975,
+        "share": 0.2049270664230051
+      },
+      "no-animal": {
+        "images": 9,
+        "share": 0.16783754896507094
+      },
+      "both": {
+        "images": 10,
+        "share": 0.15588411797510607
+      },
+      "mislabelled": {
+        "images": 6,
+        "share": 0.471351266636819
+      }
+    }
+  },
+  "submission": {
+    "configuration": "siglip2-so400m+pe-core",
+    "trained_on": 25000,
+    "C": 1.0,
+    "temperature": 0.6387780163873039,
+    "file": "submission.csv"
+  }
+}

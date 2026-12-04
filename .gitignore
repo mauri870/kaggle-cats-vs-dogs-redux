@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+# the competition's archives and their images (from Kaggle, not redistributed)
+train.zip
+test.zip
+data/
+# the embeddings of the images, recomputed by embed.py
+embeddings/
+submission*.csv

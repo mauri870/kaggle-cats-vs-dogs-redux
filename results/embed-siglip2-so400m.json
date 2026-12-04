@@ -1,0 +1,29 @@
+{
+  "command": "embed.py siglip2-so400m",
+  "date": "2026-12-04T15:02:53-0300",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "threads": 32,
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "gpu_runtime": "ROCm 7.2.53211"
+  },
+  "versions": {
+    "python": "3.15.1",
+    "numpy": "2.5.5",
+    "torch": "2.14.1+rocm7.2",
+    "torchvision": "0.29.1+rocm7.2",
+    "open-clip-torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "5.26.0",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  },
+  "backbone": "siglip2-so400m",
+  "hub": "hf-hub:timm/ViT-SO400M-16-SigLIP2-384",
+  "device": "cuda",
+  "batch_size": 64,
+  "images": 37500,
+  "dimensions": 1152,
+  "seconds": 317.6,
+  "images_per_second": 118.1
+}

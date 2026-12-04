@@ -1,0 +1,43 @@
+name: tests
+
+# The tests on the CPU build of torch (the `cpu` group). They download no model and no image: the scripts are tested on
+# synthetic embeddings.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.5"
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Install the dependencies with the CPU build of torch
+        run: uv sync --group cpu
+      - name: Tests
+        run: uv run --group cpu pytest -q
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.5"
+          python-version: "3.13"
+          enable-cache: true
+      - name: Ruff
+        run: uv run --only-dev ruff check

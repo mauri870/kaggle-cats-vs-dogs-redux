@@ -1,0 +1,214 @@
+{
+  "command": "probe.py siglip2-so400m pe-core siglip2-so400m+pe-core --clean results/fixes.csv --audit results/audit-clean.csv --out results/probe-clean.json --submission submission-clean.csv",
+  "date": "2026-12-04T19:21:48-0300",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "threads": 32
+  },
+  "versions": {
+    "python": "3.15.1",
+    "numpy": "2.5.5",
+    "torch": "2.14.1+rocm7.2",
+    "torchvision": "0.29.1+rocm7.2",
+    "open-clip-torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "5.26.0",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  },
+  "seed": 2026,
+  "folds": 5,
+  "images": {
+    "labelled": 24974,
+    "test": 12500
+  },
+  "cleaned": {
+    "from": "results/fixes.csv",
+    "relabelled": [
+      "train/cat.4085.jpg",
+      "train/dog.10401.jpg",
+      "train/dog.10797.jpg",
+      "train/dog.11731.jpg",
+      "train/dog.2877.jpg",
+      "train/dog.4334.jpg"
+    ],
+    "left_out": [
+      "train/cat.10712.jpg",
+      "train/cat.11184.jpg",
+      "train/cat.11724.jpg",
+      "train/cat.12272.jpg",
+      "train/cat.1450.jpg",
+      "train/cat.2159.jpg",
+      "train/cat.3731.jpg",
+      "train/cat.4338.jpg",
+      "train/cat.4688.jpg",
+      "train/cat.5351.jpg",
+      "train/cat.5355.jpg",
+      "train/cat.5418.jpg",
+      "train/cat.724.jpg",
+      "train/cat.7377.jpg",
+      "train/cat.7920.jpg",
+      "train/cat.8456.jpg",
+      "train/cat.9171.jpg",
+      "train/cat.9882.jpg",
+      "train/dog.11248.jpg",
+      "train/dog.11538.jpg",
+      "train/dog.12005.jpg",
+      "train/dog.4290.jpg",
+      "train/dog.5694.jpg",
+      "train/dog.7413.jpg",
+      "train/dog.8507.jpg",
+      "train/dog.8736.jpg"
+    ]
+  },
+  "configurations": {
+    "siglip2-so400m": [
+      "hf-hub:timm/ViT-SO400M-16-SigLIP2-384"
+    ],
+    "pe-core": [
+      "hf-hub:timm/PE-Core-bigG-14-448"
+    ],
+    "siglip2-so400m+pe-core": [
+      "hf-hub:timm/ViT-SO400M-16-SigLIP2-384",
+      "hf-hub:timm/PE-Core-bigG-14-448"
+    ]
+  },
+  "zero_shot": {
+    "siglip2-so400m": {
+      "log_loss": 0.003242710729268179,
+      "accuracy": 0.9993593337070553,
+      "mistakes": 16
+    },
+    "pe-core": {
+      "log_loss": 0.002697377838306705,
+      "accuracy": 0.9996396252102187,
+      "mistakes": 9
+    }
+  },
+  "probe": {
+    "siglip2-so400m": {
+      "dimensions": 1152,
+      "folds": [
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.4861669687082172
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.49327244605852416
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.5408718177793868
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.4803479923195027
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.47055545517674185
+        }
+      ],
+      "uncalibrated": {
+        "log_loss": 0.004468670224917824,
+        "accuracy": 0.9997197084968367,
+        "mistakes": 7
+      },
+      "calibrated": {
+        "log_loss": 0.0009229808892976491,
+        "accuracy": 0.9997197084968367,
+        "mistakes": 7
+      }
+    },
+    "pe-core": {
+      "dimensions": 1280,
+      "folds": [
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.006737984050575159
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.31733484877558715
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.3098640248205465
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.30039461649655724
+        },
+        {
+          "C": 3.1622776601683795,
+          "temperature": 0.32728638554318296
+        }
+      ],
+      "uncalibrated": {
+        "log_loss": 0.003759746255680413,
+        "accuracy": 0.9999599583566909,
+        "mistakes": 1
+      },
+      "calibrated": {
+        "log_loss": 0.0011493099815829452,
+        "accuracy": 0.9999599583566909,
+        "mistakes": 1
+      }
+    },
+    "siglip2-so400m+pe-core": {
+      "dimensions": 2432,
+      "folds": [
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.07573558802515871
+        },
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.006737990250923993
+        },
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.006737978042287519
+        },
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.006737987043157725
+        },
+        {
+          "C": 31.622776601683793,
+          "temperature": 0.006737989168110908
+        }
+      ],
+      "uncalibrated": {
+        "log_loss": 0.0008509238667014812,
+        "accuracy": 1.0,
+        "mistakes": 0
+      },
+      "calibrated": {
+        "log_loss": 9.571781204729738e-07,
+        "accuracy": 1.0,
+        "mistakes": 0
+      }
+    }
+  },
+  "best": "siglip2-so400m+pe-core",
+  "audit": {
+    "file": "results/audit-clean.csv",
+    "mistakes": 0,
+    "tagged": 0,
+    "loss_shares": {
+      "correct": {
+        "images": 24974,
+        "share": 0.9999999999999999
+      }
+    }
+  },
+  "submission": {
+    "configuration": "siglip2-so400m+pe-core",
+    "trained_on": 24974,
+    "C": 1.0,
+    "temperature": 0.178345680292976,
+    "file": "submission-clean.csv"
+  }
+}
