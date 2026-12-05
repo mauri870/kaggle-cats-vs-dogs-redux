@@ -21,6 +21,8 @@ The 2017 entries above it were less sure, so the broken labels cost them less. T
 
 After fixing the bad training labels (see [Data quality](#data-quality)), the model gets every remaining training photo right, with a log loss of 0.000001. That would very likely be 1st place.
 
+I also tested it on the 7,349 photos of the [Oxford-IIIT Pet dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/). Trained only on the 25,000 Kaggle photos, it gets every one right, with a log loss of 0.00100 so the model generalizes well.
+
 ## The model
 
 ```
@@ -66,7 +68,7 @@ The temperature rescales how confident the regression is, and both it and C are 
 
 - **The pretrained models are good before any training.** Perception Encoder can also compare a photo with the sentences "a photo of a cat." and "a photo of a dog.". Doing only that, without learning from any of the 25,000 labels, it gets 99.87% of the training photos right.
 - **Bigger models did not help.** SigLIP 2 comes in four sizes. The largest, with 1.16B parameters, was no better than the 428M So400m, alone or together with Perception Encoder. A submission using the largest scored 0.04145 on Kaggle, the same 20th place.
-- **Caveat.** The photos have been public since 2013, so some may have been part of the data these models were pretrained on.
+- **Caveat.** The Kaggle photos have been public since 2013, so some may have been part of the data these models were pretrained on.
 
 ## Data quality
 
